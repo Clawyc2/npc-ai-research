@@ -50,3 +50,13 @@ en repos privados.
 - APK/IPA descargables en la pestaña **Releases**.
 
 Análisis NPC de ambos en curso (mismo estándar: evidencia archivo:línea/RVA).
+
+## Bonfire — análisis NPC (completo)
+
+- `bonfire1/NPC_AI.md` — FSM de 41 acciones con el día/noche como cerebro
+  (cada fase = 25% del ciclo), fórmulas de combate y exploración 60/40
+- `bonfire2/NPC_AI.md` — el 'GOAP' revelado: cascada de prioridades
+  data-driven (hambre/energía siempre ganan), 35 GoapActions, flow fields
+- `bonfire/COMPARATIVA.md` — tabla de los 4 referentes del género
+- `worldbox/NPC_DESIGN_GUIDE.md` — ahora 737 líneas: incluye la sección
+  Bonfire (el tercer referente)

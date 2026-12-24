@@ -658,7 +658,61 @@ estándar `exp(w - max_w)` (divide todo por e^max, la ruleta no cambia).
 
 ---
 
-## 7. Mapa de archivos (por si quieres profundizar)
+## 7. Bonfire: el tercer referente (BF1 FSM + BF2 cascada GOAP)
+
+> Análisis completo con RVAs: `bonfire1/docs/NPC_AI.md` (iOS 2.2, binario limpio), `bonfire2/docs/NPC_AI.md` (Android v1.64.0.8, ⚠️ menu mod: estructura fiable, cifras de balance con posible sesgo) y `bonfire/docs/COMPARATIVA.md` (tabla 4 referentes). Lo que sigue son las lecciones que Bonfire aporta y que WorldBox/Final Outpost NO cubren.
+
+### 7.1 Día/noche estricto como ESTRUCTURA de la decisión (no ambiente)
+
+En WorldBox la decisión ignora la fase del día; en Bonfire la fase MANDA:
+- **BF1**: `JobData.canWork[4]` (bool por fase Night/Dawn/Day/Dusk, dump.cs L143387) + `OnDayPhaseChange` es el tick central de la IA (hambre++ al anochecer, energía ±1 por fase, RVA 0xB1F60). Cada fase dura exactamente el 25% del ciclo (RVA 0xC7ED0).
+- **BF2**: mismo `canWork[4]` (JobDetails, L308576) + día de **300s hardcodeado** (L307092) y asalto con reloj: aviso 19:00, ataque 21:00, retirada 02:00 (MonsterManager consts, L303165). El peligro es LEGIBLE: el jugador mira la hora y se prepara.
+- **Lección NEM**: la cascada de prioridad de Bonfire 2 es `EatFood → (agotado? SleepInHut|SleepByBonfire) → planDelOficio[1..6]` (RVA 0x1528744, decodificado completo). Primero necesidades, luego oficio, y solo si `canWork[fase]`. Esto cubre el 90% del comportamiento creíble de un aldeano SIN utility scoring.
+
+### 7.2 Roles por ASIGNACIÓN + árbol de progresión de oficios (agency del jugador)
+
+WorldBox no deja al jugador dirigir a un NPC concreto; Bonfire vive de eso:
+- **BF1**: 18 oficios con `JobData.upgradeFrom` (árbol de profundidad 1) + `requiredBuilding`/`requiredResource` (RVA 0xE7404: `CanAssignJob` decodificado). Wanderer = raíz; cada job declara su padre.
+- **BF2**: 25 oficios (Jobs enum L308514, con `ShipCrew=12` y `ShipBuilder=17`), cada agente con `assignedHome` + `assignedBuilding` (AIAgent L302340) — el hogar y el taller asignados se serializan (WorkerData L315796).
+- **Lección NEM**: cuando el elenco es <60, la asignación explícita del jugador es más satisfactoria que la emergencia. El gate de "puedes coger este oficio" = checklist de edificio/recurso, no árbol de tecnologías.
+
+### 7.3 XP por acción completada (economía = progresión)
+
+- **BF2**: `AIAgent::OnFinishAction(action, xpGain=1)` → `GainXP` (RVA 0x5B6D50); nivel N cuesta **N×30 XP** (RVA 0x1532708). Trabajar ES subir nivel. `ApplyLevelUp(str,agi,int)` repartido por el jugador.
+- **Lección NEM**: cualquier acción terminada (talar, cocinar, patrullar) da XP → nunca hay "tiempo muerto"; el loop de supervivencia y el de progresión son EL MISMO loop.
+
+### 7.4 Exploración con riesgo explícito (BF1) → mapa mundial (BF2)
+
+- **BF1**: expedición = dado puro en corutina (RVA 0x110050): `Random.Range(1,100) > 39` → nueva ciudad (≈60%), si no el explorador MUERE; la PRIMERA expedición está garantizada (`discoveredCities.Count < 1`); vuelta en `gameDays + 2` (RVA 0x10FC00). Gestionar riesgo, no simularlo.
+- **BF2**: mapa mundial 50×50 tiles con A* (`ShipController` L316694, consts 5/250/50/10), islas de 4 tipos (trade/dungeon/quest/home), `TradeRoute` con `numberOfTrades` que se agota (L315759), tripulación como oficio (`ShipCrew`), y **el asalto de monstruos llega EN BARCO** (MonsterManager 0xC).
+- **Lección NEM**: "enviar a alguien fuera" es la decisión más tensa del género — hazla legible (dado con % visible o mapa con costes) y con coste de oportunidad (pierdes un trabajador N días).
+
+### 7.5 Flow fields + coste dinámico (el movimiento de BF2)
+
+- `FlowField` (L302961): un campo de flujo POR TIPO de destino, con `isDirty`, recalculado en **Unity Jobs** (`JobHandle` + `ScheduleBatchedJobs` en GameController::Update RVA 0x4661DC), y el coste incluye `visibleWorkerPositions, thiefPositions, attackingMonsterPositions, animalPositions, corpsePositions` (firma de `Recalculate`) — **la evitación de colisiones es gratis**: el propio gradiente separa a los agentes.
+- Round-robin de 3 frames (workers/animales/monstruos, RVA 0x466054 contador `%3`) — el coste de IA se reparte por frame.
+- **Lección NEM**: para ~50 agentes, BFS→flow field por destino (recalcula 1 por frame) es más simple y escalable que A* por agente. Para miles, WorldBox (A* + regiones) sigue siendo la referencia.
+
+### 7.6 Patrones de estructura que valen para NEM
+
+| Patrón | Evidencia Bonfire | Cómo llevarlo a JS |
+|---|---|---|
+| Action-array indexada por enum | BF1 `actions[(int)state].OnStart()` RVA 0xB0CE8 | `const ACTIONS[state.id] = {onStart, onExit, check}` |
+| Interfaces duales | `AIInterface` (actor) + `ICharacterManager` (mundo) BF1 L136727/L142919; BF2 AIAgent con `myManager` + `myDungeonManager` L302340 | mismo agente dentro/fuera (mazmorra, campamento) cambiando el manager |
+| Pool de actores | BF1 stacks vivo/muerto/huesos (WorkerManager L148721) | `recycled: []` + `SetActive(false)` |
+| Evento narrativo desde stats | BF1 trait≠Honest → `turnIntoThiefCheck` al anochecer (RVA 0xB2084) | cron nocturna que consulta stats y muta roles |
+| Save a mitad de acción | BF2 `WorkerData.isExecutingAction + currentActionType` L315796 | serializar el índice de acción + fase de corutina |
+| Combate legible | BF1 `max(daño−armadura,0)` RVA 0xB0B2C; BF2 `daño−armorBase−armorItem` + TowerGuard esquiva 50% RVA 0x5B5600 | fórmulas de 1 línea en HUD |
+
+### 7.7 Qué NO copiar de Bonfire
+
+- FSM de 41 estados sin jerarquía (BF1) — se vuelve rígida al crecer; la cascada de BF2 la sustituyó en la secuela.
+- Corutinas como lógica de negocio (BF1) — difícil de serializar/parar; BF2 movió la elección al manager en batch.
+- El `GoapPlanner` de BF2 está VACÍO (L303090, solo `.ctor`) — el "GOAP" es una cascada de prioridades. No implements un planner real por esto.
+
+---
+
+## 8. Mapa de archivos (por si quieres profundizar)
 
 | Sistema | Archivo | Qué mirar |
 |---|---|---|
