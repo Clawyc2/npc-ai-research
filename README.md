@@ -60,3 +60,17 @@ Análisis NPC de ambos en curso (mismo estándar: evidencia archivo:línea/RVA).
 - `bonfire/COMPARATIVA.md` — tabla de los 4 referentes del género
 - `worldbox/NPC_DESIGN_GUIDE.md` — ahora 737 líneas: incluye la sección
   Bonfire (el tercer referente)
+
+## RimWorld Alpha 6 — ThinkTree + sistema de trabajos (completo)
+
+- `rimworld/` — 1,465 .cs decompilados (build DRM-free 0.6.532) + docs
+- `rimworld/NPC_AI.md` — la cadena completa: ThinkTree (orden=prioridad,
+  sin scoring), WorkGivers que escanean, Jobs compuestos de Toils con
+  fail-conditions por tick, reservas, interrupciones de emergencia
+- `rimworld/LECCIONES.md` — qué robar para JS/Godot con snippets
+- `bonfire/COMPARATIVA.md` — ahora 5 referentes
+
+**Hallazgo clave**: 'pensar' es un evento, no un bucle — MindTick está
+VACÍO; el árbol solo se evalúa al terminar el job. Los jobs largos con
+fail-conditions por tick que mueren solos cuando el mundo invalida,
+más re-think inmediato con backoff, reemplazan los timers de decisión.
