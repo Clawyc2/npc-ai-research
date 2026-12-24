@@ -1,0 +1,3632 @@
+{
+ "game": "WorldBox 0.51.2 (PC, Mono) — Assembly-CSharp decompilado con ILSpy + PDB",
+ "source_files": {
+  "decisions": "csharp-0.51.2/DecisionsLibrary.cs",
+  "tasks": "csharp-0.51.2/ai/behaviours/BehaviourTaskActorLibrary.cs",
+  "jobs": "csharp-0.51.2/ActorJobLibrary.cs"
+ },
+ "notes": [
+  "weight_type=fixed: weight numérico del softmax; custom: weight_calculate_custom(actor) lambda.",
+  "cooldown en segundos de tiempo de MUNDO (isDecisionOnCooldown usa world time).",
+  "flags = campos bool del DecisionAsset tal cual (DecisionsLibrary.cs + DecisionAsset.cs).",
+  "'unique' = EXCLUIDA de las listas base (list_civ/animal/baby/others) en linkAssets():",
+  "  sólo entra por ActorAsset.decision_ids, traits/status/profession/... (registerDecisions()).",
+  "list_only_city está SIEMPRE vacía en 0.51.2 (DecisionsLibrary.cs:2103/2134: listPool5 nunca se llena).",
+  "task = task_id explícito o, si no, el propio id de la decisión (DecisionHelper.cs:19-24)."
+ ],
+ "counts": {
+  "total": 127,
+  "per_layer": {
+   "Layer_0_Minimal": 4,
+   "Layer_1_Low": 21,
+   "Layer_2_Moderate": 47,
+   "Layer_3_High": 49,
+   "Layer_4_Critical": 6
+  },
+  "per_init_method": {
+   "initDecisionsWarriors": 11,
+   "initDecisionsStatusRelated": 5,
+   "initDecisionsNomads": 4,
+   "initDecisionsHerd": 5,
+   "initDecisionSleep": 7,
+   "initDecisionDiets": 15,
+   "initDecisionsAnimals": 4,
+   "initDecisionsSocialize": 1,
+   "initDecisionsReproduction": 8,
+   "initDecisionsClans": 2,
+   "initDecisionsKings": 4,
+   "initDecisionsLeaders": 3,
+   "initDecisionsCivs": 21,
+   "initDecisionsBoats": 7,
+   "initDecisionsBees": 3,
+   "initDecisionsGeneral": 5,
+   "initDecisionsTraits": 8,
+   "initDecisionsUnique": 9,
+   "initDecisionsOther": 1,
+   "initDecisionsChildren": 4
+  },
+  "with_custom_weight": 9,
+  "with_check_launch": 84,
+  "unique": 111,
+  "cooldowns_distintos": 19,
+  "tasks_con_task_real": 127
+ },
+ "neuro_layers": [
+  "Layer_0_Minimal",
+  "Layer_1_Low",
+  "Layer_2_Moderate",
+  "Layer_3_High",
+  "Layer_4_Critical"
+ ],
+ "jobs": {
+  "unit_citizen": {
+   "id": "unit_citizen",
+   "tasks": [
+    "make_decision",
+    "check_city_destroyed"
+   ],
+   "source": "ActorJobLibrary.cs:14"
+  },
+  "hunter": {
+   "id": "hunter",
+   "tasks": [
+    "random_move",
+    "do_hunting",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:20"
+  },
+  "builder": {
+   "id": "builder",
+   "tasks": [
+    "try_build_building",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:27"
+  },
+  "cleaner": {
+   "id": "cleaner",
+   "tasks": [
+    "cleaning",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:33"
+  },
+  "manure_cleaner": {
+   "id": "manure_cleaner",
+   "tasks": [
+    "manure_cleaning",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:39"
+  },
+  "road_builder": {
+   "id": "road_builder",
+   "tasks": [
+    "build_road",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:45"
+  },
+  "woodcutter": {
+   "id": "woodcutter",
+   "tasks": [
+    "chop_trees",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:51"
+  },
+  "miner": {
+   "id": "miner",
+   "tasks": [
+    "mine",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:57"
+  },
+  "miner_deposit": {
+   "id": "miner_deposit",
+   "tasks": [
+    "mine_deposit",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:63"
+  },
+  "gatherer_bushes": {
+   "id": "gatherer_bushes",
+   "tasks": [
+    "collect_fruits",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:69"
+  },
+  "gatherer_herbs": {
+   "id": "gatherer_herbs",
+   "tasks": [
+    "collect_herbs",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:75"
+  },
+  "gatherer_honey": {
+   "id": "gatherer_honey",
+   "tasks": [
+    "collect_honey",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:81"
+  },
+  "farmer": {
+   "id": "farmer",
+   "tasks": [
+    "farmer_make_field",
+    "farmer_plant_crops",
+    "farmer_harvest",
+    "farmer_fertilize_crops",
+    "farmer_random_move",
+    "check_end_job",
+    "check_city_destroyed"
+   ],
+   "source": "ActorJobLibrary.cs:87"
+  },
+  "attacker": {
+   "id": "attacker",
+   "tasks": [
+    "make_decision"
+   ],
+   "source": "ActorJobLibrary.cs:98"
+  },
+  "crab": {
+   "id": "crab",
+   "tasks": [
+    "swim_to_island",
+    "crab_danger_check",
+    "random_move",
+    "crab_danger_check",
+    "crab_eat",
+    "crab_danger_check"
+   ],
+   "source": "ActorJobLibrary.cs:107"
+  },
+  "crab_burrow": {
+   "id": "crab_burrow",
+   "tasks": [
+    "crab_burrow"
+   ],
+   "source": "ActorJobLibrary.cs:117"
+  },
+  "decision": {
+   "id": "decision",
+   "tasks": [
+    "make_decision"
+   ],
+   "source": "ActorJobLibrary.cs:122"
+  },
+  "egg": {
+   "id": "egg",
+   "tasks": [
+    "wait10",
+    "end_job"
+   ],
+   "source": "ActorJobLibrary.cs:127"
+  },
+  "random_move": {
+   "id": "random_move",
+   "tasks": [
+    "random_move"
+   ],
+   "source": "ActorJobLibrary.cs:133"
+  },
+  "random_swim": {
+   "id": "random_swim",
+   "tasks": [
+    "random_swim"
+   ],
+   "source": "ActorJobLibrary.cs:138"
+  },
+  "printer_job": {
+   "id": "printer_job",
+   "tasks": [
+    "print_start",
+    "print_step"
+   ],
+   "source": "ActorJobLibrary.cs:143"
+  },
+  "godfinger_job": {
+   "id": "godfinger_job",
+   "tasks": [
+    "godfinger_move",
+    "godfinger_move",
+    "godfinger_find_target",
+    "godfinger_random_fun_move",
+    "godfinger_random_fun_move",
+    "godfinger_circle_move",
+    "godfinger_circle_move",
+    "godfinger_circle_move_big",
+    "godfinger_circle_move_big",
+    "godfinger_circle_move_small",
+    "godfinger_circle_move_small"
+   ],
+   "source": "ActorJobLibrary.cs:149"
+  },
+  "dragon_job": {
+   "id": "dragon_job",
+   "tasks": [
+    "dragon_slide",
+    "dragon_fly",
+    "dragon_land",
+    "dragon_sleep",
+    "dragon_wakeup",
+    "dragon_land_attack",
+    "dragon_idle",
+    "dragon_up"
+   ],
+   "source": "ActorJobLibrary.cs:165"
+  },
+  "ufo_job": {
+   "id": "ufo_job",
+   "tasks": [
+    "ufo_idle",
+    "ufo_fly",
+    "ufo_explore"
+   ],
+   "source": "ActorJobLibrary.cs:201"
+  },
+  "worm_job": {
+   "id": "worm_job",
+   "tasks": [
+    "worm_move"
+   ],
+   "source": "ActorJobLibrary.cs:208"
+  },
+  "sandspider_job": {
+   "id": "sandspider_job",
+   "tasks": [
+    "sandspider_move"
+   ],
+   "source": "ActorJobLibrary.cs:213"
+  },
+  "ant_black": {
+   "id": "ant_black",
+   "tasks": [
+    "ant_black_island",
+    "ant_black_sand"
+   ],
+   "source": "ActorJobLibrary.cs:218"
+  },
+  "ant_red": {
+   "id": "ant_red",
+   "tasks": [
+    "ant_red_move"
+   ],
+   "source": "ActorJobLibrary.cs:224"
+  },
+  "ant_blue": {
+   "id": "ant_blue",
+   "tasks": [
+    "ant_blue_move"
+   ],
+   "source": "ActorJobLibrary.cs:229"
+  },
+  "ant_green": {
+   "id": "ant_green",
+   "tasks": [
+    "ant_green_move"
+   ],
+   "source": "ActorJobLibrary.cs:234"
+  },
+  "skeleton_job": {
+   "id": "skeleton_job",
+   "tasks": [
+    "skeleton_move",
+    "make_decision"
+   ],
+   "source": "ActorJobLibrary.cs:239"
+  }
+ },
+ "decisions": [
+  {
+   "id": "warrior_try_join_army_group",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "warrior_try_join_army_group",
+   "cooldown": 5,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:40",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckCityActorArmyGroup",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1439"
+  },
+  {
+   "id": "check_warrior_limit",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "check_warrior_limit",
+   "cooldown": 60,
+   "weight": 0.7,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:57",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckCityActorWarriorLimit"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1430"
+  },
+  {
+   "id": "city_walking_to_danger_zone",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "city_walking_to_danger_zone",
+   "cooldown": 5,
+   "weight": 2.7,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:74",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorGetRandomDangerZone",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:566"
+  },
+  {
+   "id": "warrior_army_captain_idle_walking_city",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "warrior_army_captain_idle_walking_city",
+   "cooldown": 20,
+   "weight": 1.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:95",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorGetRandomBorderTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1402"
+  },
+  {
+   "id": "warrior_army_captain_waiting",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "warrior_army_captain_waiting",
+   "cooldown": 20,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:116",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorGetRandomBorderTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1416"
+  },
+  {
+   "id": "warrior_army_leader_move_random",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "warrior_army_leader_move_random",
+   "cooldown": 1,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:137",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1449"
+  },
+  {
+   "id": "warrior_army_leader_move_to_attack_target",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "warrior_army_leader_move_to_attack_target",
+   "cooldown": 1,
+   "weight": 2.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:154",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorCheckAttack",
+    "BehGoToTileTarget",
+    "BehWarriorCaptainWait",
+    "BehRestartTask"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1461"
+  },
+  {
+   "id": "warrior_army_follow_leader",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "warrior_army_follow_leader",
+   "cooldown": 1,
+   "weight": 5.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:175",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTileNearbyGroupLeader",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1480"
+  },
+  {
+   "id": "warrior_random_move",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "warrior_random_move",
+   "cooldown": 4,
+   "weight": 1.6,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:205",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomTile",
+    "BehGoToTileTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1391"
+  },
+  {
+   "id": "check_warrior_transport",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "check_warrior_transport",
+   "cooldown": 6,
+   "weight": 2.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:231",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorWarriorTaxiCheck",
+    "BehRandomWait",
+    "BehTaxiFindShipTile",
+    "BehGoToTileTarget",
+    "BehTaxiEmbark"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1494"
+  },
+  {
+   "id": "warrior_train_with_dummy",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "warrior_train_with_dummy",
+   "cooldown": 100,
+   "weight": 1.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:240",
+   "init_method": "initDecisionsWarriors",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorFindBuilding",
+    "BehGetTargetBuildingMainTile",
+    "BehGoToTileTarget",
+    "BehLookAtBuildingTarget",
+    "BehAngleAnimation",
+    "BehActorAddExperience",
+    "BehRandomWait",
+    "BehDealDamageToTargetBuilding",
+    "BehActorTryToAddRandomCombatSkill",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1510"
+  },
+  {
+   "id": "check_swearing",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": "swearing",
+   "task": "swearing",
+   "cooldown": 60,
+   "weight": 0.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor _) => Randy.randomChance(0.1f",
+   "flags": [
+    "cooldown_on_launch_failure",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:266",
+   "init_method": "initDecisionsStatusRelated",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehTryFindTargetWithStatusNearby",
+    "BehGoToTileTarget",
+    "BehActorAddStatus",
+    "BehAngleAnimation",
+    "BehActorReverseFlip",
+    "BehWait",
+    "BehAddHappiness"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1117"
+  },
+  {
+   "id": "do_tantrum",
+   "priority": "Layer_4_Critical",
+   "priority_int": 4,
+   "task_id": null,
+   "task": "do_tantrum",
+   "cooldown": 1,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:278",
+   "init_method": "initDecisionsStatusRelated",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTantrumTarget",
+    "BehGoToActorTarget",
+    "BehAddAggroForBehTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1176"
+  },
+  {
+   "id": "possessed_following",
+   "priority": "Layer_4_Critical",
+   "priority_int": 4,
+   "task_id": null,
+   "task": "possessed_following",
+   "cooldown": 1,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:287",
+   "init_method": "initDecisionsStatusRelated",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehTryFindTargetWithStatusNearby",
+    "BehCopyAggro",
+    "BehGoToTileTarget",
+    "BehFindRandomNeighbourTile",
+    "BehGoToTileTarget",
+    "BehRandomWait",
+    "BehRandomSocializeTopic"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1153"
+  },
+  {
+   "id": "status_confused",
+   "priority": "Layer_4_Critical",
+   "priority_int": 4,
+   "task_id": null,
+   "task": "status_confused",
+   "cooldown": 1,
+   "weight": 3.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:296",
+   "init_method": "initDecisionsStatusRelated",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomNeighbourTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1581"
+  },
+  {
+   "id": "run_to_water_when_on_fire",
+   "priority": "Layer_4_Critical",
+   "priority_int": 4,
+   "task_id": null,
+   "task": "run_to_water_when_on_fire",
+   "cooldown": 1,
+   "weight": 5.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.asset.run_to_water_when_on_fire",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:305",
+   "init_method": "initDecisionsStatusRelated",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehShortRandomMove",
+    "BehGoToTileTarget",
+    "BehShortRandomMove",
+    "BehGoToTileTarget",
+    "BehShortRandomMove",
+    "BehGoToTileTarget",
+    "BehFindTileWhenOnFire",
+    "BehGoOrSwimToTileTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1985"
+  },
+  {
+   "id": "try_to_start_new_civilization",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "try_to_start_new_civilization",
+   "cooldown": 30,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "cooldown_on_launch_failure",
+    "unique",
+    "only_sapient",
+    "only_safe",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:319",
+   "init_method": "initDecisionsNomads",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckEnemyNotNear",
+    "BehCheckStartCivilization"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:495"
+  },
+  {
+   "id": "check_join_city",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "check_join_city",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:355",
+   "init_method": "initDecisionsNomads",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehJoinCity",
+    "BehEndJob"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:502"
+  },
+  {
+   "id": "check_join_empty_nearby_city",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "check_join_empty_nearby_city",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:376",
+   "init_method": "initDecisionsNomads",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindNearbyPotentialCivCityToJoin"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:509"
+  },
+  {
+   "id": "build_civ_city_here",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "build_civ_city_here",
+   "cooldown": 60,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "only_adult",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:393",
+   "init_method": "initDecisionsNomads",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckBuildCity",
+    "BehEndJob"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:488"
+  },
+  {
+   "id": "family_check_existence",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "family_check_existence",
+   "cooldown": 60,
+   "weight": 2.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.family.countUnits() <= 1",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:419",
+   "init_method": "initDecisionsHerd",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFamilyCheckMembers"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1862"
+  },
+  {
+   "id": "family_alpha_move",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "family_alpha_move",
+   "cooldown": 200,
+   "weight": 0.8,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_herd"
+   ],
+   "source": "DecisionsLibrary.cs:429",
+   "init_method": "initDecisionsHerd",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFamilyAlphaMove",
+    "BehGoToTileTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1842"
+  },
+  {
+   "id": "family_group_follow",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "family_group_follow",
+   "cooldown": 5,
+   "weight": 0.7,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_herd"
+   ],
+   "source": "DecisionsLibrary.cs:447",
+   "init_method": "initDecisionsHerd",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFamilyFollowAlpha",
+    "BehGoToActorTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1852"
+  },
+  {
+   "id": "family_group_leave",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "family_group_leave",
+   "cooldown": 20,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_herd",
+    "only_adult",
+    "only_safe"
+   ],
+   "source": "DecisionsLibrary.cs:465",
+   "init_method": "initDecisionsHerd",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFamilyGroupLeave"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1868"
+  },
+  {
+   "id": "family_group_join_or_new_herd",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "family_group_join_or_new_herd",
+   "cooldown": 60,
+   "weight": 0.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "only_herd"
+   ],
+   "source": "DecisionsLibrary.cs:489",
+   "init_method": "initDecisionsHerd",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFamilyGroupJoin",
+    "BehFamilyGroupNew"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1874"
+  },
+  {
+   "id": "bored_sleep",
+   "priority": "Layer_0_Minimal",
+   "priority_int": 0,
+   "task_id": "decide_where_to_sleep",
+   "task": "decide_where_to_sleep",
+   "cooldown": 90,
+   "weight": 0.05,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:510",
+   "init_method": "initDecisionSleep",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToSleep"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1306"
+  },
+  {
+   "id": "polyphasic_sleep",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": "decide_where_to_sleep",
+   "task": "decide_where_to_sleep",
+   "cooldown": 90,
+   "weight": 0.8,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:521",
+   "init_method": "initDecisionSleep",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToSleep"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1306"
+  },
+  {
+   "id": "monophasic_sleep",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": "decide_where_to_sleep",
+   "task": "decide_where_to_sleep",
+   "cooldown": 200,
+   "weight": 0.75,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:533",
+   "init_method": "initDecisionSleep",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToSleep"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1306"
+  },
+  {
+   "id": "sleep_at_winter_age",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": "decide_where_to_sleep",
+   "task": "decide_where_to_sleep",
+   "cooldown": 30,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor _) => World.world.era_manager.isWinter() ? true : false",
+   "flags": [
+    "unique",
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:545",
+   "init_method": "initDecisionSleep",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToSleep"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1306"
+  },
+  {
+   "id": "sleep_at_dark_age",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": "decide_where_to_sleep",
+   "task": "decide_where_to_sleep",
+   "cooldown": 30,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor _) => World.world.era_manager.isNight() ? true : false",
+   "flags": [
+    "unique",
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:558",
+   "init_method": "initDecisionSleep",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToSleep"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1306"
+  },
+  {
+   "id": "sleep_when_not_chaos_age",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": "decide_where_to_sleep",
+   "task": "decide_where_to_sleep",
+   "cooldown": 30,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor _) => (!World.world.era_manager.isChaosAge()) ? true : false",
+   "flags": [
+    "unique",
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:571",
+   "init_method": "initDecisionSleep",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToSleep"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1306"
+  },
+  {
+   "id": "sleep_at_light_age",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": "decide_where_to_sleep",
+   "task": "decide_where_to_sleep",
+   "cooldown": 30,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor _) => World.world.era_manager.isLightAge() ? true : false",
+   "flags": [
+    "unique",
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:584",
+   "init_method": "initDecisionSleep",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToSleep"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1306"
+  },
+  {
+   "id": "diet_wood",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_wood",
+   "cooldown": 30,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:601",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehResourceGatheringAnimation",
+    "BehConsumeTargetBuilding",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1634"
+  },
+  {
+   "id": "diet_tiles",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_tiles",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:612",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTileForEating",
+    "BehGoToTileTarget",
+    "BehAngleAnimation",
+    "BehConsumeTargetTile",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1610"
+  },
+  {
+   "id": "diet_minerals",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_minerals",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:623",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehResourceGatheringAnimation",
+    "BehConsumeTargetBuilding",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1651"
+  },
+  {
+   "id": "diet_algae",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_algae",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:634",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTile",
+    "BehGoOrSwimToTileTarget",
+    "BehAngleAnimation",
+    "BehReplenishNutrition"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1814"
+  },
+  {
+   "id": "diet_fish",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_fish",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:645",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTile",
+    "BehGoOrSwimToTileTarget",
+    "BehAngleAnimation",
+    "BehReplenishNutrition"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1828"
+  },
+  {
+   "id": "diet_fruits",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_fruits",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:656",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehResourceGatheringAnimation",
+    "BehConsumeTargetBuilding",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1668"
+  },
+  {
+   "id": "diet_flowers",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_flowers",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:667",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehResourceGatheringAnimation",
+    "BehConsumeTargetBuilding",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1702"
+  },
+  {
+   "id": "diet_nectar",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_nectar",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:678",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehResourceGatheringAnimation",
+    "BehNectarNectarFromFlower",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1719"
+  },
+  {
+   "id": "diet_crops",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_crops",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:689",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehResourceGatheringAnimation",
+    "BehConsumeTargetBuilding",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1736"
+  },
+  {
+   "id": "diet_vegetation",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_vegetation",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:700",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehResourceGatheringAnimation",
+    "BehConsumeTargetBuilding",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1685"
+  },
+  {
+   "id": "diet_grass",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_grass",
+   "cooldown": 20,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:711",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTile",
+    "BehGoToTileTarget",
+    "BehAngleAnimation",
+    "BehConsumeGrass",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1753"
+  },
+  {
+   "id": "diet_meat",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_meat",
+   "cooldown": 55,
+   "weight": 0.96,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry",
+    "cooldown_on_launch_failure"
+   ],
+   "source": "DecisionsLibrary.cs:722",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindMeatSource",
+    "BehGoToActorTarget",
+    "BehConsumeActorTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1770"
+  },
+  {
+   "id": "diet_blood",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_blood",
+   "cooldown": 55,
+   "weight": 0.96,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry",
+    "cooldown_on_launch_failure"
+   ],
+   "source": "DecisionsLibrary.cs:734",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindMeatSource",
+    "BehGoToActorTarget",
+    "BehConsumeActorsBloodTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1782"
+  },
+  {
+   "id": "diet_meat_insect",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_meat_insect",
+   "cooldown": 55,
+   "weight": 0.96,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry",
+    "cooldown_on_launch_failure"
+   ],
+   "source": "DecisionsLibrary.cs:746",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindMeatInsectSource",
+    "BehGoToActorTarget",
+    "BehConsumeActorTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1794"
+  },
+  {
+   "id": "diet_same_species",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "diet_same_species",
+   "cooldown": 60,
+   "weight": 0.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_safe",
+    "only_hungry",
+    "cooldown_on_launch_failure"
+   ],
+   "source": "DecisionsLibrary.cs:758",
+   "init_method": "initDecisionDiets",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindMeatSameSpeciesSource",
+    "BehGoToActorTarget",
+    "BehConsumeActorTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1804"
+  },
+  {
+   "id": "run_away_from_carnivore",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "run_away_from_carnivore",
+   "cooldown": 10,
+   "weight": 2.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:782",
+   "init_method": "initDecisionsAnimals",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomFarTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:189"
+  },
+  {
+   "id": "check_if_stuck_on_small_land",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "check_if_stuck_on_small_land",
+   "cooldown": 90,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => (!pActor.current_tile.region.island.isGoodIslandForActor(pActor)) ? t...",
+   "flags": [],
+   "source": "DecisionsLibrary.cs:804",
+   "init_method": "initDecisionsAnimals",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckIfOnSmallLand",
+    "BehWalkIntoWaterCorner",
+    "BehGoOrSwimToTileTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:91"
+  },
+  {
+   "id": "run_away",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "run_away",
+   "cooldown": 10,
+   "weight": 3.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:813",
+   "init_method": "initDecisionsAnimals",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomFarTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:178"
+  },
+  {
+   "id": "run_away_being_sus",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": "run_away",
+   "task": "run_away",
+   "cooldown": 10,
+   "weight": 5.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => true",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:830",
+   "init_method": "initDecisionsAnimals",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomFarTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:178"
+  },
+  {
+   "id": "socialize_initial_check",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "socialize_initial_check",
+   "cooldown": 30,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.canSocialize() ? true : false",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure"
+   ],
+   "source": "DecisionsLibrary.cs:845",
+   "init_method": "initDecisionsSocialize",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehSocializeStartCheck"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2750"
+  },
+  {
+   "id": "sexual_reproduction_try",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "sexual_reproduction_try",
+   "cooldown": 20,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_adult",
+    "only_safe",
+    "city_must_be_safe"
+   ],
+   "source": "DecisionsLibrary.cs:860",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckReproductionBasics",
+    "BehSexualReproductionTry"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2577"
+  },
+  {
+   "id": "asexual_reproduction_divine",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "asexual_reproduction_divine",
+   "cooldown": 60,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:890",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehStartShake",
+    "BehActorReverseFlip",
+    "BehCheckReproductionBasics",
+    "BehCheckDivineReproduction"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2487"
+  },
+  {
+   "id": "status_soul_harvested",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "status_soul_harvested",
+   "cooldown": 40,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_safe"
+   ],
+   "source": "DecisionsLibrary.cs:922",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehStartShake",
+    "BehActorReverseFlip",
+    "BehJumpingAnimation",
+    "BehCheckSoulBorneReproduction"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1593"
+  },
+  {
+   "id": "asexual_reproduction_fission",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "asexual_reproduction_fission",
+   "cooldown": 20,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:938",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehStartShake",
+    "BehActorReverseFlip",
+    "BehCheckReproductionBasics",
+    "BehCheckFissionReproduction"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2514"
+  },
+  {
+   "id": "asexual_reproduction_budding",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "asexual_reproduction_budding",
+   "cooldown": 50,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:962",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehStartShake",
+    "BehActorReverseFlip",
+    "BehCheckReproductionBasics",
+    "BehCheckBuddingReproduction"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2471"
+  },
+  {
+   "id": "asexual_reproduction_parthenogenesis",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "asexual_reproduction_parthenogenesis",
+   "cooldown": 40,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:986",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehStartShake",
+    "BehActorReverseFlip",
+    "BehCheckReproductionBasics",
+    "BehCheckParthenogenesisReproduction"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2542"
+  },
+  {
+   "id": "asexual_reproduction_spores",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "asexual_reproduction_spores",
+   "cooldown": 60,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:1010",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehStartShake",
+    "BehActorReverseFlip",
+    "BehJumpingAnimation",
+    "BehCheckReproductionBasics",
+    "BehCheckSporeReproduction"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2500"
+  },
+  {
+   "id": "asexual_reproduction_vegetative",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "asexual_reproduction_vegetative",
+   "cooldown": 30,
+   "weight": 2.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:1034",
+   "init_method": "initDecisionsReproduction",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehStartShake",
+    "BehActorReverseFlip",
+    "BehCheckReproductionBasics",
+    "BehFindTile",
+    "BehGoToTileTarget",
+    "BehCheckVegetativeReproduction"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2527"
+  },
+  {
+   "id": "try_new_plot",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_new_plot",
+   "cooldown": 40,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "list_civ",
+    "only_adult",
+    "only_safe"
+   ],
+   "source": "DecisionsLibrary.cs:1062",
+   "init_method": "initDecisionsClans",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehTryNewPlot"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:404"
+  },
+  {
+   "id": "check_plot",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "check_plot",
+   "cooldown": 3,
+   "weight": 5.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.hasPlot() ? true : false",
+   "flags": [
+    "only_safe",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1081",
+   "init_method": "initDecisionsClans",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckPlot"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:411"
+  },
+  {
+   "id": "king_check_new_city_foundation",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "king_check_new_city_foundation",
+   "cooldown": 60,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:1096",
+   "init_method": "initDecisionsKings",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehKingCheckNewCityFoundation"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1351"
+  },
+  {
+   "id": "king_change_kingdom_language",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "king_change_kingdom_language",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1114",
+   "init_method": "initDecisionsKings",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehChangeKingdomLanguage"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1360"
+  },
+  {
+   "id": "king_change_kingdom_culture",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "king_change_kingdom_culture",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1131",
+   "init_method": "initDecisionsKings",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehChangeKingdomCulture"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1369"
+  },
+  {
+   "id": "king_change_kingdom_religion",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "king_change_kingdom_religion",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1148",
+   "init_method": "initDecisionsKings",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehChangeKingdomReligion"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1378"
+  },
+  {
+   "id": "leader_change_city_language",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "leader_change_city_language",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1169",
+   "init_method": "initDecisionsLeaders",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehChangeCityActorLanguage"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1535"
+  },
+  {
+   "id": "leader_change_city_culture",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "leader_change_city_culture",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1190",
+   "init_method": "initDecisionsLeaders",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehChangeCityActorCulture"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1544"
+  },
+  {
+   "id": "leader_change_city_religion",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "leader_change_city_religion",
+   "cooldown": 10,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1211",
+   "init_method": "initDecisionsLeaders",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehChangeCityActorReligion"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1553"
+  },
+  {
+   "id": "try_to_return_to_home_city",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_to_return_to_home_city",
+   "cooldown": 15,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:1236",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehTaxiCheck",
+    "BehRandomWait",
+    "BehTaxiFindShipTile",
+    "BehGoToTileTarget",
+    "BehTaxiEmbark"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:953"
+  },
+  {
+   "id": "random_move_near_house",
+   "priority": "Layer_0_Minimal",
+   "priority_int": 0,
+   "task_id": null,
+   "task": "random_move_near_house",
+   "cooldown": 30,
+   "weight": 0.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.hasHouse() ? true : false",
+   "flags": [],
+   "source": "DecisionsLibrary.cs:1258",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomFrontTileNearHouse",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:459"
+  },
+  {
+   "id": "try_to_read",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_to_read",
+   "cooldown": 120,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "only_adult",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1267",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehTryToRead",
+    "BehFindRandomNeighbourTile",
+    "BehGoToTileTarget",
+    "BehSpawnHmmEffect",
+    "BehAngleAnimation",
+    "BehActorReverseFlip",
+    "BehAngleAnimation",
+    "BehFinishReading"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:515"
+  },
+  {
+   "id": "try_affect_dreams",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_affect_dreams",
+   "cooldown": 120,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "only_adult",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1289",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTile",
+    "BehGoToTileTarget",
+    "BehActorReverseFlip",
+    "BehJumpingAnimation",
+    "BehAffectDreams"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2730"
+  },
+  {
+   "id": "try_to_take_city_item",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_to_take_city_item",
+   "cooldown": 180,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:1299",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehActorTryToTakeItemFromCity"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:549"
+  },
+  {
+   "id": "make_items",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "make_items",
+   "cooldown": 90,
+   "weight": 0.4,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_adult"
+   ],
+   "source": "DecisionsLibrary.cs:1317",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBuildingTargetHome",
+    "BehGetTargetBuildingMainTile",
+    "BehGoToTileTarget",
+    "BehStayInBuildingTarget",
+    "BehMakeItem",
+    "BehActorTryToTakeItemFromCity",
+    "BehExitBuilding"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:600"
+  },
+  {
+   "id": "city_idle_walking",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "city_idle_walking",
+   "cooldown": 5,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.city.hasZones() ? true : false",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1339",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorGetRandomIdleTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:555"
+  },
+  {
+   "id": "store_resources",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "store_resources",
+   "cooldown": 5,
+   "weight": 3.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1349",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [],
+   "task_source": "BehaviourTaskActorLibrary.cs:929"
+  },
+  {
+   "id": "stay_in_own_home",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "stay_in_own_home",
+   "cooldown": 15,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "list_civ"
+   ],
+   "source": "DecisionsLibrary.cs:1370",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBuildingTargetHome",
+    "BehGetTargetBuildingMainTile",
+    "BehGoToTileTarget",
+    "BehStayInBuildingTarget",
+    "BehRestoreStats",
+    "BehExitBuilding"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:362"
+  },
+  {
+   "id": "generate_loot",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "generate_loot",
+   "cooldown": 60,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.hasHouse() ? true : false",
+   "flags": [
+    "list_civ"
+   ],
+   "source": "DecisionsLibrary.cs:1391",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBuildingTargetHome",
+    "BehGetTargetBuildingMainTile",
+    "BehGoToTileTarget",
+    "BehStayInBuildingTarget",
+    "BehGenerateLootFromHouse",
+    "BehExitBuilding"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:376"
+  },
+  {
+   "id": "try_to_eat_city_food",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "try_to_eat_city_food",
+   "cooldown": 10,
+   "weight": 2.6,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_hungry"
+   ],
+   "source": "DecisionsLibrary.cs:1401",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckHasMoneyForCityFood",
+    "BehFindRandomTile",
+    "BehGoToTileTarget",
+    "BehRandomWait",
+    "BehAngleAnimation",
+    "BehTryToEatCityFood",
+    "BehAngleAnimation",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:432"
+  },
+  {
+   "id": "find_city_job",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "find_city_job",
+   "cooldown": 50,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1419",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorFindNewJob"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:575"
+  },
+  {
+   "id": "claim_land",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "claim_land",
+   "cooldown": 60,
+   "weight": null,
+   "weight_type": "custom",
+   "has_custom_weight": true,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "cooldown_on_launch_failure"
+   ],
+   "source": "DecisionsLibrary.cs:1460",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehActorCheckZoneTarget",
+    "BehGoToTileTarget",
+    "BehActorReverseFlip",
+    "BehJumpingAnimation",
+    "BehSpawnCityBorderEffect",
+    "BehClaimZoneForCityActorBorder",
+    "BehSpawnCityBorderEffect",
+    "BehEndJob"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:762"
+  },
+  {
+   "id": "put_out_fire",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "put_out_fire",
+   "cooldown": 1,
+   "weight": 4.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "cooldown_on_launch_failure",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1478",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCityActorFindFireZone",
+    "BehGoToTileTarget",
+    "BehCityActorFindClosestFire",
+    "BehAngleAnimation",
+    "BehRandomWait",
+    "BehGoToTileTarget",
+    "BehAngleAnimation",
+    "BehCityActorRemoveFire",
+    "BehRandomWait",
+    "BehRestartTask"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:653"
+  },
+  {
+   "id": "give_tax",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "give_tax",
+   "cooldown": 90,
+   "weight": 2.55,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "cooldown_on_launch_failure",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1500",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehActorGiveTax"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:581"
+  },
+  {
+   "id": "check_city_destroyed",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "check_city_destroyed",
+   "cooldown": 10,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "list_civ"
+   ],
+   "source": "DecisionsLibrary.cs:1518",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckCityDestroyed"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:482"
+  },
+  {
+   "id": "check_lover_city",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "check_lover_city",
+   "cooldown": 30,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "only_adult",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1539",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckSameCityActorLover"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2559"
+  },
+  {
+   "id": "find_lover",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "find_lover",
+   "cooldown": 50,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "only_adult",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1577",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindLover"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2568"
+  },
+  {
+   "id": "find_house",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "find_house",
+   "cooldown": 10,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => (!pActor.hasHouse()) ? true : false",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1595",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindHouse"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:453"
+  },
+  {
+   "id": "replenish_energy",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "replenish_energy",
+   "cooldown": 30,
+   "weight": 0.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1605",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehAngleAnimation",
+    "BehReplenishEnergy"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1016"
+  },
+  {
+   "id": "repair_equipment",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "repair_equipment",
+   "cooldown": 300,
+   "weight": 0.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1622",
+   "init_method": "initDecisionsCivs",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckCanRepairEquipment",
+    "BehFindBuilding",
+    "BehGoToBuildingTarget",
+    "BehAngleAnimation",
+    "BehRepairEquipment"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1031"
+  },
+  {
+   "id": "boat_check_existence",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "boat_check_existence",
+   "cooldown": 5,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1643",
+   "init_method": "initDecisionsBoats",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBoatCheckExistence"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2307"
+  },
+  {
+   "id": "boat_danger_check",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "boat_danger_check",
+   "cooldown": 5,
+   "weight": 1.25,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1652",
+   "init_method": "initDecisionsBoats",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckIfInLiquid",
+    "BehBoatDangerCheck",
+    "BehBoatFindWaterTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2347"
+  },
+  {
+   "id": "boat_idle",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "boat_idle",
+   "cooldown": 5,
+   "weight": 0.75,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1661",
+   "init_method": "initDecisionsBoats",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBoatDamageCheck",
+    "BehBoatFindOceanNeutralTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2334"
+  },
+  {
+   "id": "boat_check_limits",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "boat_check_limits",
+   "cooldown": 15,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1670",
+   "init_method": "initDecisionsBoats",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBoatCheckLimit",
+    "BehBoatCheckHomeDocks",
+    "BehBoatSetHomeDockTarget",
+    "BehBoatFindTileInDock",
+    "BehGoToTileTarget",
+    "BehRandomWait",
+    "BehStayInBuildingTarget",
+    "BehBoatRemoveIfLimit",
+    "BehExitBuilding"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2316"
+  },
+  {
+   "id": "boat_fishing",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "boat_fishing",
+   "cooldown": 1,
+   "weight": 1.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1679",
+   "init_method": "initDecisionsBoats",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBoatCheckHomeDocks",
+    "BehBoatFindWaterTile",
+    "BehGoToTileTarget",
+    "BehRandomWait",
+    "BehBoatFishing",
+    "BehRandomWait",
+    "BehBoatCollectFish",
+    "BehRandomWait",
+    "BehBoatCheckFishingRepeat"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2430"
+  },
+  {
+   "id": "boat_trading",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "boat_trading",
+   "cooldown": 1,
+   "weight": 1.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1688",
+   "init_method": "initDecisionsBoats",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBoatCheckHomeDocks",
+    "BehBoatFindTargetForTrade",
+    "BehBoatFindTileInDock",
+    "BehGoToTileTarget",
+    "BehStayInBuildingTarget",
+    "BehBoatMakeTrade",
+    "BehExitBuilding",
+    "BehSetNextTask"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2413"
+  },
+  {
+   "id": "boat_transport_check",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "boat_transport_check",
+   "cooldown": 1,
+   "weight": 1.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1697",
+   "init_method": "initDecisionsBoats",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehRandomWait",
+    "BehBoatTransportCheck"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2361"
+  },
+  {
+   "id": "pollinate",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "pollinate",
+   "cooldown": 10,
+   "weight": 1.3,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => (!(pActor.asset.id == \"bee\") || pActor.hasHomeBuilding()) ? true : false",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1710",
+   "init_method": "initDecisionsBees",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBeeCheckHome",
+    "BehFindBuilding",
+    "BehGetTargetBuildingMainTile",
+    "BehGoToTileTarget",
+    "BehRandomWait",
+    "BehPollinate",
+    "BehBeeCheckReturnHome",
+    "BehGetTargetBuildingMainTile",
+    "BehGoToTileTarget",
+    "BehBeeReturnHome"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:104"
+  },
+  {
+   "id": "bee_find_hive",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "bee_find_hive",
+   "cooldown": 20,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "only_mob",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1720",
+   "init_method": "initDecisionsBees",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBeeCheckNoHome",
+    "BehFindBuilding",
+    "BehGetTargetBuildingMainTile",
+    "BehGoToTileTarget",
+    "BehBeeJoinHive",
+    "BehBeeReturnHome"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:123"
+  },
+  {
+   "id": "bee_create_hive",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "bee_create_hive",
+   "cooldown": 200,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique",
+    "only_mob",
+    "cooldown_on_launch_failure"
+   ],
+   "source": "DecisionsLibrary.cs:1738",
+   "init_method": "initDecisionsBees",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBeeCheckNoHome",
+    "BehFindTile",
+    "BehGoToTileTarget",
+    "BehAngleAnimation",
+    "BehBeeCreateHive",
+    "BehBeeJoinHive",
+    "BehBeeReturnHome"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:138"
+  },
+  {
+   "id": "swim_to_island",
+   "priority": "Layer_4_Critical",
+   "priority_int": 4,
+   "task_id": null,
+   "task": "swim_to_island",
+   "cooldown": 1,
+   "weight": 4.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => (!pActor.isInStablePlace()) ? true : false",
+   "flags": [],
+   "source": "DecisionsLibrary.cs:1761",
+   "init_method": "initDecisionsGeneral",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehGoToStablePlace",
+    "BehGoOrSwimToTileTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:67"
+  },
+  {
+   "id": "move_to_water",
+   "priority": "Layer_4_Critical",
+   "priority_int": 4,
+   "task_id": null,
+   "task": "move_to_water",
+   "cooldown": 1,
+   "weight": 4.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => (!pActor.isInStablePlace()) ? true : false",
+   "flags": [],
+   "source": "DecisionsLibrary.cs:1770",
+   "init_method": "initDecisionsGeneral",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehGoToStablePlace",
+    "BehGoOrSwimToTileTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:79"
+  },
+  {
+   "id": "random_move",
+   "priority": "Layer_0_Minimal",
+   "priority_int": 0,
+   "task_id": null,
+   "task": "random_move",
+   "cooldown": 1,
+   "weight": 0.2,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [],
+   "source": "DecisionsLibrary.cs:1779",
+   "init_method": "initDecisionsGeneral",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:157"
+  },
+  {
+   "id": "random_fun_move",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "random_fun_move",
+   "cooldown": 10,
+   "weight": 0.2,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "list_animal"
+   ],
+   "source": "DecisionsLibrary.cs:1787",
+   "init_method": "initDecisionsGeneral",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomNeighbourTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:166"
+  },
+  {
+   "id": "wait5",
+   "priority": "Layer_0_Minimal",
+   "priority_int": 0,
+   "task_id": null,
+   "task": "wait5",
+   "cooldown": 10,
+   "weight": 0.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [],
+   "source": "DecisionsLibrary.cs:1796",
+   "init_method": "initDecisionsGeneral",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:998"
+  },
+  {
+   "id": "follow_desire_target",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "follow_desire_target",
+   "cooldown": 5,
+   "weight": 4.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1808",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindDesireWaypoint",
+    "BehGoToBuildingTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1888"
+  },
+  {
+   "id": "try_to_poop",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_to_poop",
+   "cooldown": 60,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1817",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehDecideWhereToPoop"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1244"
+  },
+  {
+   "id": "try_to_launch_fireworks",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_to_launch_fireworks",
+   "cooldown": 60,
+   "weight": 1.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.hasEnoughMoney(SimGlobals.m.festive_fireworks_cost",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1834",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehTryFindTargetWithStatusNearby",
+    "BehGoToTileTarget",
+    "BehActorAddStatus",
+    "BehAngleAnimation",
+    "BehActorReverseFlip",
+    "BehWait",
+    "BehLaunchFireworks",
+    "BehAddHappiness",
+    "BehFindRandomTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1253"
+  },
+  {
+   "id": "reflection",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "reflection",
+   "cooldown": 100,
+   "weight": 2.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor pActor) => pActor.subspecies.can_process_emotions",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1844",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehReflection"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1067"
+  },
+  {
+   "id": "madness_random_emotion",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "madness_random_emotion",
+   "cooldown": 60,
+   "weight": 2.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1854",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehMadnessRandomEmotion"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1073"
+  },
+  {
+   "id": "try_to_steal_money",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "try_to_steal_money",
+   "cooldown": 60,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1871",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindTargetToStealFrom",
+    "BehGoToActorTarget",
+    "BehAngleAnimation",
+    "BehStealFromTarget",
+    "BehSetNextTask"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1051"
+  },
+  {
+   "id": "kill_unruly_clan_members",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "kill_unruly_clan_members",
+   "cooldown": 200,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1888",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehClanChiefCheckMembersToKill"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1222"
+  },
+  {
+   "id": "banish_unruly_clan_members",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "banish_unruly_clan_members",
+   "cooldown": 200,
+   "weight": 3.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1905",
+   "init_method": "initDecisionsTraits",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehClanChiefCheckMembersToBanish"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1231"
+  },
+  {
+   "id": "check_heal",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "check_heal",
+   "cooldown": 5,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1926",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehHeal",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1964"
+  },
+  {
+   "id": "make_skeleton",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "make_skeleton",
+   "cooldown": 10,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1935",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehMagicMakeSkeleton",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1927"
+  },
+  {
+   "id": "spawn_fertilizer",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "spawn_fertilizer",
+   "cooldown": 10,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1944",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehSpawnTreeFertilizer",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1943"
+  },
+  {
+   "id": "random_teleport",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "random_teleport",
+   "cooldown": 20,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1953",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehRandomTeleport",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1971"
+  },
+  {
+   "id": "teleport_back_home",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "teleport_back_home",
+   "cooldown": 60,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1962",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehTeleportHome",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1978"
+  },
+  {
+   "id": "check_cure",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "check_cure",
+   "cooldown": 15,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor _) => Randy.randomChance(0.3f",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1988",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehCheckCure",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1950"
+  },
+  {
+   "id": "burn_tumors",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "burn_tumors",
+   "cooldown": 10,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "(Actor _) => Randy.randomChance(0.5f",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:1998",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehBurnTumorTiles",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1957"
+  },
+  {
+   "id": "random_move_towards_civ_building",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "random_move_towards_civ_building",
+   "cooldown": 10,
+   "weight": 0.5,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:2008",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindRandomCivBuildingTile",
+    "BehGoToTileTarget",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:338"
+  },
+  {
+   "id": "random_swim",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "random_swim",
+   "cooldown": 10,
+   "weight": 2.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:2017",
+   "init_method": "initDecisionsUnique",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehRandomSwim",
+    "BehRandomWait"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:390"
+  },
+  {
+   "id": "attack_golden_brain",
+   "priority": "Layer_3_High",
+   "priority_int": 3,
+   "task_id": null,
+   "task": "attack_golden_brain",
+   "cooldown": 60,
+   "weight": 1.0,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "only_mob",
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:2030",
+   "init_method": "initDecisionsOther",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehFindGoldenBrain",
+    "BehGoToBuildingTarget"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:1881"
+  },
+  {
+   "id": "child_random_flips",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "child_random_flips",
+   "cooldown": 5,
+   "weight": 0.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "list_baby"
+   ],
+   "source": "DecisionsLibrary.cs:2044",
+   "init_method": "initDecisionsChildren",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehActorReverseFlip",
+    "BehJumpingAnimation",
+    "BehActorChangeHappiness"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2674"
+  },
+  {
+   "id": "child_play_at_one_spot",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "child_play_at_one_spot",
+   "cooldown": 5,
+   "weight": 0.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "list_baby"
+   ],
+   "source": "DecisionsLibrary.cs:2053",
+   "init_method": "initDecisionsChildren",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehActorReverseFlip",
+    "BehJumpingAnimation",
+    "BehActorReverseFlip",
+    "BehActorChangeHappiness"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2690"
+  },
+  {
+   "id": "child_random_jump",
+   "priority": "Layer_1_Low",
+   "priority_int": 1,
+   "task_id": null,
+   "task": "child_random_jump",
+   "cooldown": 5,
+   "weight": 0.1,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": false,
+   "check_launch_desc": null,
+   "flags": [
+    "list_baby"
+   ],
+   "source": "DecisionsLibrary.cs:2062",
+   "init_method": "initDecisionsChildren",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehActorReverseFlip",
+    "BehJumpingAnimation",
+    "BehActorRandomJump",
+    "BehRandomWait",
+    "BehActorChangeHappiness"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2701"
+  },
+  {
+   "id": "child_follow_parent",
+   "priority": "Layer_2_Moderate",
+   "priority_int": 2,
+   "task_id": null,
+   "task": "child_follow_parent",
+   "cooldown": 10,
+   "weight": 0.2,
+   "weight_type": "fixed",
+   "has_custom_weight": false,
+   "has_check_launch": true,
+   "check_launch_desc": "delegate(Actor pActor)",
+   "flags": [
+    "unique"
+   ],
+   "source": "DecisionsLibrary.cs:2071",
+   "init_method": "initDecisionsChildren",
+   "task_exists_in_library": true,
+   "task_behs": [
+    "BehChildFindRandomFamilyParent",
+    "BehGoToActorTarget",
+    "BehRepeatTaskChance"
+   ],
+   "task_source": "BehaviourTaskActorLibrary.cs:2716"
+  }
+ ]
+}
