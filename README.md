@@ -38,3 +38,15 @@ Este repo contiene SOLO análisis, guías y datos extraídos para estudio
 (cifras de balance, arquitectura, fórmulas). No contiene código fuente
 ni assets de los juegos. El material crudo de la ingeniería inversa vive
 en repos privados.
+
+## Bonfire 1 + Bonfire 2 (Xigma Games) — dumps IL2CPP
+
+- `bonfire1/` — The Bonfire: Forsaken Lands (iOS 2.2, LIMPIO): dump.cs 5.3MB,
+  script.json, il2cpp.h, stringliteral.json, DummyDll, global-metadata.dat
+  (sin cifrar, v24). El código está en el Mach-O (iOS lo integra).
+- `bonfire2/` — The Bonfire 2: Uncharted Shores (Android v1.64.0.8, MENU MOD —
+  valores posiblemente parcheados, estructura confiable): dump.cs 11.6MB +
+  metadata v24 sin cifrar.
+- APK/IPA descargables en la pestaña **Releases**.
+
+Análisis NPC de ambos en curso (mismo estándar: evidencia archivo:línea/RVA).
